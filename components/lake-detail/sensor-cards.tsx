@@ -73,7 +73,7 @@ export function SensorCards({ sensors, isLoading = false }: SensorCardsProps) {
 
         return (
           <Card
-            key={sensor.id}
+            key={sensor.id || index}
             className="group relative overflow-hidden rounded-2xl border-muted/50 transition-all  hover:border-primary/20"
           >
             <CardContent className="p-5 h-full flex flex-col justify-between gap-6 relative">
