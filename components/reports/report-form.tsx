@@ -119,7 +119,7 @@ export function ReportForm() {
           </SelectTrigger>
           <SelectContent>
             {lakes?.map((lake) => (
-              <SelectItem key={lake.id} value={lake.id}>
+              <SelectItem key={lake.name} value={lake.name}>
                 {lake.name}
               </SelectItem>
             ))}

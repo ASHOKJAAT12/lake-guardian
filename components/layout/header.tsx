@@ -85,7 +85,7 @@ export function Header() {
                 size="icon"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 aria-label="Toggle theme"
-                className="rounded-xl hover:bg-primary/5"
+                className="rounded-xl hover:bg-primary/5 '"
               >
                 {theme === 'dark' ? (
                   <HugeiconsIcon icon={Sun01Icon} className="h-5 w-5" />
@@ -99,12 +99,12 @@ export function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden rounded-xl"
+              className="lg:hidden rounded-xl "
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               <HugeiconsIcon
                 icon={isMobileMenuOpen ? Cancel01Icon : Menu01Icon}
-                className="size-6"
+                className="size-6 "
               />
             </Button>
           </div>
@@ -113,8 +113,8 @@ export function Header() {
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 top-16 z-40 bg-background/95 backdrop-blur-md animate-in fade-in duration-200">
-          <nav className="container mx-auto px-4 py-8 flex flex-col gap-4">
+        <div className="lg:hidden fixed inset-x-0 top-16 z-40 h-fit bg-background/90 backdrop-blur-md animate-in fade-in duration-200">
+          <nav className="container mx-auto inline-flex w-fit min-w-full px-4 py-8 flex-col items-start gap-4">
             <MobileNavLink
               href="/"
               current={pathname === '/'}
