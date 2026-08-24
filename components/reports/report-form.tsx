@@ -9,7 +9,7 @@ import {
   type ReportFormData,
   REPORT_TYPE_INFO,
 } from '@/lib/schemas/report'
-import { useSubmitReport, useLakes } from '@/lib/hooks'
+import { useSubmitReport, useLakes, useUploadImage } from '@/lib/hooks'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -32,6 +32,7 @@ export function ReportForm() {
 
   const { data: lakes } = useLakes()
   const submitReport = useSubmitReport()
+  const uploadImage = useUploadImage()
 
   const {
     register,
@@ -76,10 +77,10 @@ export function ReportForm() {
       let imageUrl = 'https://picsum.photos/seed/lake/800/600' // Default mock URL
 
       // In a real app, we'd upload to Supabase Storage first
-      // if (imageFile) {
-      //   const { url } = await uploadImage.mutateAsync(imageFile);
-      //   imageUrl = url;
-      // }
+      if (imageFile) {
+        const { url } = await uploadImage.mutateAsync(imageFile);
+        imageUrl = url;
+      }
 
       await submitReport.mutateAsync({
         ...data,

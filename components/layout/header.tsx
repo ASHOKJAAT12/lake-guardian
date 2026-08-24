@@ -113,8 +113,8 @@ export function Header() {
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 top-16 z-40 bg-background/95 backdrop-blur-md animate-in fade-in duration-200">
-          <nav className="container mx-auto px-4 py-8 flex flex-col gap-4">
+        <div className="lg:hidden fixed inset-x-0 top-16 z-40 h-fit bg-background/90 backdrop-blur-md animate-in fade-in duration-200">
+          <nav className="container mx-auto inline-flex w-fit min-w-full px-4 py-8 flex-col items-start gap-4">
             <MobileNavLink
               href="/"
               current={pathname === '/'}
